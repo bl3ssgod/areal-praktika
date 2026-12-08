@@ -3,13 +3,14 @@ import Joi from 'joi';
 
 const id = Joi.number().integer().min(1).max(2147483647);
 const bodyId = id.strict();
-const name = Joi.string().trim().min(1).max(255).required()
+const text = Joi.string().trim().pattern(/^[^\x00]*$/).message('Текст содержит недопустимый символ.');
+const name = text.min(1).max(255).required()
   .messages({
     'string.empty': 'Введите наименование.',
     'string.max': 'Наименование должно содержать не более 255 символов.',
     'any.required': 'Введите наименование.',
   });
-const comment = Joi.string().trim().allow('', null).max(4000).default(null)
+const comment = text.allow('', null).max(4000).default(null)
   .messages({ 'string.max': 'Комментарий должен содержать не более 4000 символов.' });
 
 export const directories = {

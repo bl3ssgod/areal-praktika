@@ -214,7 +214,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="departments.parent" value="" edge="1" parent="1" source="departments.parent_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="departments.parent" value="" edge="1" parent="1" source="departments.parent_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="450" y="511" />
@@ -230,7 +230,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="operations.hire" value="" edge="1" parent="1" source="personnel_operations.hire_operation_id" target="personnel_operations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="operations.hire" value="" edge="1" parent="1" source="personnel_operations.hire_operation_id" target="personnel_operations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1049" y="764" />
@@ -238,7 +238,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="operations.department" value="" edge="1" parent="1" source="personnel_operations.department_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="operations.department" value="" edge="1" parent="1" source="personnel_operations.department_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="500" y="833" />
@@ -246,7 +246,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="operations.position" value="" edge="1" parent="1" source="personnel_operations.position_id" target="positions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="operations.position" value="" edge="1" parent="1" source="personnel_operations.position_id" target="positions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="469" y="856" />
@@ -265,13 +265,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="department-rules" value="Иерархия отделов&#10;UNIQUE (organization_id, id). Составной FK (organization_id, parent_id) ссылается на эту пару. Корневой отдел имеет parent_id = NULL. API проверяет отсутствие циклов и действующий статус связанных записей." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="department-rules" value="Иерархия отделов&lt;br&gt;UNIQUE (organization_id, id). Составной FK (organization_id, parent_id) ссылается на эту пару. Корневой отдел имеет parent_id = NULL. API проверяет отсутствие циклов и действующий статус связанных записей." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="45" y="952" width="495" height="118" as="geometry" />
         </mxCell>
-        <mxCell id="operation-rules" value="operation_kind&#10;hire · отдел, должность и зарплата&#10;salary_change · новая зарплата&#10;department_change · новый отдел&#10;dismissal · дата увольнения&#10;&#10;Для действий hire_operation_id указывает на приём этого сотрудника. Для приёма это поле равно NULL. Зарплата неотрицательна." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="operation-rules" value="operation_kind&lt;br&gt;hire · отдел, должность и зарплата&lt;br&gt;salary_change · новая зарплата&lt;br&gt;department_change · новый отдел&lt;br&gt;dismissal · дата увольнения&lt;br&gt;&lt;br&gt;Составной FK (employee_id, hire_operation_id) ссылается на UNIQUE (employee_id, id). Действия ссылаются на приём. Для приёма hire_operation_id равно NULL. Зарплата неотрицательна." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="1130" y="650" width="405" height="273" as="geometry" />
         </mxCell>
-        <mxCell id="notation" value="PK — первичный ключ. FK — внешний ключ. NULL — необязательное поле. Со стороны FK возможно много записей. Ссылка обязательна, когда у поля отсутствует пометка NULL. deleted_at хранит дату мягкого удаления." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="notation" value="PK — первичный ключ. FK — внешний ключ. NULL — необязательное поле. Со стороны FK возможно много записей. Ссылка обязательна, когда у поля отсутствует пометка NULL. deleted_at хранит дату мягкого удаления." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="610" y="974" width="925" height="96" as="geometry" />
         </mxCell>
       </root>
@@ -408,7 +408,7 @@
         <mxCell id="organizations.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="organizations">
           <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="audit.organizations" value="" edge="1" parent="1" source="change_history.organization_id" target="organizations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="audit.organizations" value="" edge="1" parent="1" source="change_history.organization_id" target="organizations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1120" y="288" />
@@ -422,7 +422,7 @@
         <mxCell id="departments.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="departments">
           <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="audit.departments" value="" edge="1" parent="1" source="change_history.department_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="audit.departments" value="" edge="1" parent="1" source="change_history.department_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1107" y="311" />
@@ -436,7 +436,7 @@
         <mxCell id="positions.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="positions">
           <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="audit.positions" value="" edge="1" parent="1" source="change_history.position_id" target="positions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="audit.positions" value="" edge="1" parent="1" source="change_history.position_id" target="positions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1094" y="334" />
@@ -450,7 +450,7 @@
         <mxCell id="employees.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
           <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="audit.employees" value="" edge="1" parent="1" source="change_history.employee_id" target="employees.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="audit.employees" value="" edge="1" parent="1" source="change_history.employee_id" target="employees.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1081" y="357" />
@@ -464,7 +464,7 @@
         <mxCell id="personnel_operations.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
           <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="audit.personnel_operations" value="" edge="1" parent="1" source="change_history.operation_id" target="personnel_operations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+        <mxCell id="audit.personnel_operations" value="" edge="1" parent="1" source="change_history.operation_id" target="personnel_operations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1068" y="380" />
@@ -504,10 +504,10 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="audit-rules" value="audit_action: create, update, delete.&#10;CHECK (num_nonnulls(organization_id, department_id, position_id, employee_id, operation_id) = 1). Поле changes хранит изменённые поля с предыдущими и новыми значениями." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="audit-rules" value="audit_action: create, update, delete.&lt;br&gt;CHECK (num_nonnulls(organization_id, department_id, position_id, employee_id, operation_id) = 1). Поле changes хранит изменённые поля с предыдущими и новыми значениями." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="620" y="470" width="400" height="157" as="geometry" />
         </mxCell>
-        <mxCell id="access-rules" value="Роли и пароли&#10;administrator: управление пользователями и кадровыми данными.&#10;hr_manager: работа с кадровыми данными.&#10;password_hash хранит хеш Argon2id. Роль получает права через role_permissions." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="access-rules" value="Роли и пароли&lt;br&gt;administrator: управление пользователями и кадровыми данными.&lt;br&gt;hr_manager: работа с кадровыми данными.&lt;br&gt;password_hash хранит хеш Argon2id. Роль получает права через role_permissions." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="1136" y="696" width="401" height="190" as="geometry" />
         </mxCell>
       </root>
