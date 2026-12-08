@@ -1,0 +1,516 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.2.0" type="device">
+  <diagram id="personnel" name="Справочники и кадровые данные">
+    <mxGraphModel dx="1450" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1120" background="#f8fafc">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Справочники и кадровые данные" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=28;fontColor=#14243d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="28" width="1490" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Синие таблицы входят в миграцию этапа 2. Зелёные таблицы запланированы для следующих этапов." style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#455774;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="78" width="1490" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations" value="Организации · organizations" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e8efff;swimlaneFillColor=#ffffff;strokeColor=#6484d1;fontColor=#173784;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="145" width="365" height="181" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="organizations">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations.name" value="name   varchar(255)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="organizations">
+          <mxGeometry x="1" y="60" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations.comment" value="comment   text NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="organizations">
+          <mxGeometry x="1" y="83" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="organizations">
+          <mxGeometry x="1" y="106" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="organizations">
+          <mxGeometry x="1" y="129" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="organizations">
+          <mxGeometry x="1" y="152" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments" value="Отделы · departments" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e8efff;swimlaneFillColor=#ffffff;strokeColor=#6484d1;fontColor=#173784;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="392" width="365" height="227" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.organization_id" value="organization_id   integer FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="60" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.name" value="name   varchar(255)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="83" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.parent_id" value="parent_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="106" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.comment" value="comment   text NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="129" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="152" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="175" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="198" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="positions" value="Должности · positions" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e8efff;swimlaneFillColor=#ffffff;strokeColor=#6484d1;fontColor=#173784;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="746" width="365" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="positions.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="positions">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="positions.name" value="name   varchar(255)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="positions">
+          <mxGeometry x="1" y="60" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="positions.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="positions">
+          <mxGeometry x="1" y="83" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="positions.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="positions">
+          <mxGeometry x="1" y="106" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="positions.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="positions">
+          <mxGeometry x="1" y="129" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees" value="Сотрудники · employees" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="145" width="400" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="37" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.last_name" value="last_name   varchar(100)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="60" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.first_name" value="first_name   varchar(100)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="83" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.middle_name" value="middle_name   varchar(100) NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="106" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.birth_date" value="birth_date   date" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="129" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.passport_series" value="passport_series   char(4)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="152" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.passport_number" value="passport_number   char(6)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="175" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.passport_issued_on" value="passport_issued_on   date" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="198" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.passport_unit_code" value="passport_unit_code   char(7)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="221" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.passport_issuer" value="passport_issuer   text" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="244" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.region" value="region   varchar(120)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="267" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.locality" value="locality   varchar(120)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="290" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.street" value="street   varchar(120)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="313" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.house" value="house   varchar(30)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="336" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.building" value="building   varchar(30) NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="359" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.apartment" value="apartment   varchar(30) NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="382" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="405" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="428" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="451" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations" value="Кадровые операции · personnel_operations" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="668" width="400" height="296" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="37" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.employee_id" value="employee_id   integer FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="60" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.hire_operation_id" value="hire_operation_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="83" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.kind" value="kind   operation_kind" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="106" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.effective_date" value="effective_date   date" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="129" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.department_id" value="department_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="152" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.position_id" value="position_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="175" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.salary" value="salary   numeric(12,2) NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="198" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="221" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="244" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="267" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employee_passport_files" value="Сканы паспорта · employee_passport_files" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="145" width="365" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="employee_passport_files.employee_id" value="employee_id   integer PK, FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employee_passport_files">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employee_passport_files.file_id" value="file_id   integer PK, FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="employee_passport_files">
+          <mxGeometry x="1" y="60" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="employee_passport_files.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employee_passport_files">
+          <mxGeometry x="1" y="83" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="files" value="Файлы · files" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="370" width="365" height="181" as="geometry" />
+        </mxCell>
+        <mxCell id="files.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="files">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="files.name" value="name   varchar(255)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="files">
+          <mxGeometry x="1" y="60" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="files.storage_key" value="storage_key   text UNIQUE" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="files">
+          <mxGeometry x="1" y="83" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="files.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="files">
+          <mxGeometry x="1" y="106" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="files.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="files">
+          <mxGeometry x="1" y="129" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="files.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="files">
+          <mxGeometry x="1" y="152" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.org" value="" edge="1" parent="1" source="departments.organization_id" target="organizations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="23" y="469" />
+              <mxPoint x="23" y="194" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="departments.parent" value="" edge="1" parent="1" source="departments.parent_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="511" />
+              <mxPoint x="450" y="442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="operations.employee" value="" edge="1" parent="1" source="personnel_operations.employee_id" target="employees.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="581" y="741" />
+              <mxPoint x="581" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="operations.hire" value="" edge="1" parent="1" source="personnel_operations.hire_operation_id" target="personnel_operations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1049" y="764" />
+              <mxPoint x="1049" y="717" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="operations.department" value="" edge="1" parent="1" source="personnel_operations.department_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="833" />
+              <mxPoint x="500" y="442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="operations.position" value="" edge="1" parent="1" source="personnel_operations.position_id" target="positions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="469" y="856" />
+              <mxPoint x="469" y="796" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="passport.employee" value="" edge="1" parent="1" source="employee_passport_files.employee_id" target="employees.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="passport.file" value="" edge="1" parent="1" source="employee_passport_files.file_id" target="files.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="216" />
+              <mxPoint x="1555" y="421" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="department-rules" value="Иерархия отделов&#10;UNIQUE (organization_id, id). Составной FK (organization_id, parent_id) ссылается на эту пару. Корневой отдел имеет parent_id = NULL. API проверяет отсутствие циклов и действующий статус связанных записей." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="45" y="952" width="495" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="operation-rules" value="operation_kind&#10;hire · отдел, должность и зарплата&#10;salary_change · новая зарплата&#10;department_change · новый отдел&#10;dismissal · дата увольнения&#10;&#10;Для действий hire_operation_id указывает на приём этого сотрудника. Для приёма это поле равно NULL. Зарплата неотрицательна." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="650" width="405" height="273" as="geometry" />
+        </mxCell>
+        <mxCell id="notation" value="PK — первичный ключ. FK — внешний ключ. NULL — необязательное поле. Со стороны FK возможно много записей. Ссылка обязательна, когда у поля отсутствует пометка NULL. deleted_at хранит дату мягкого удаления." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="610" y="974" width="925" height="96" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="audit-access" name="Пользователи, роли и история">
+    <mxGraphModel dx="1450" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="990" background="#f8fafc">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Пользователи, роли и история" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=28;fontColor=#14243d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="28" width="1490" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Зелёные таблицы запланированы. Серые блоки повторяют только ключи таблиц с первого листа." style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#455774;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="78" width="1490" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="Пользователи · users" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="147" width="355" height="273" as="geometry" />
+        </mxCell>
+        <mxCell id="users.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="users">
+          <mxGeometry x="1" y="37" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.last_name" value="last_name   varchar(100)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="users">
+          <mxGeometry x="1" y="60" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.first_name" value="first_name   varchar(100)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="users">
+          <mxGeometry x="1" y="83" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.middle_name" value="middle_name   varchar(100) NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="users">
+          <mxGeometry x="1" y="106" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.login" value="login   varchar(100) UNIQUE" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="users">
+          <mxGeometry x="1" y="129" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.password_hash" value="password_hash   text" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="users">
+          <mxGeometry x="1" y="152" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.role_id" value="role_id   integer FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="users">
+          <mxGeometry x="1" y="175" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="users">
+          <mxGeometry x="1" y="198" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="users">
+          <mxGeometry x="1" y="221" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="users">
+          <mxGeometry x="1" y="244" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="roles" value="Роли · roles" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="545" width="355" height="181" as="geometry" />
+        </mxCell>
+        <mxCell id="roles.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="roles">
+          <mxGeometry x="1" y="37" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="roles.code" value="code   varchar(40) UNIQUE" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="roles">
+          <mxGeometry x="1" y="60" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="roles.name" value="name   varchar(100)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="roles">
+          <mxGeometry x="1" y="83" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="roles.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="roles">
+          <mxGeometry x="1" y="106" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="roles.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="roles">
+          <mxGeometry x="1" y="129" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="roles.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="roles">
+          <mxGeometry x="1" y="152" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="permissions" value="Права доступа · permissions" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="780" width="355" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="permissions.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="permissions">
+          <mxGeometry x="1" y="37" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="permissions.code" value="code   varchar(80) UNIQUE" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="permissions">
+          <mxGeometry x="1" y="60" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="permissions.name" value="name   varchar(100)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="permissions">
+          <mxGeometry x="1" y="83" width="353" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history" value="История изменений · change_history" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="147" width="400" height="296" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="37" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.occurred_at" value="occurred_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="60" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.actor_user_id" value="actor_user_id   integer FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="83" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.action" value="action   audit_action" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="106" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.organization_id" value="organization_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="129" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.department_id" value="department_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="152" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.position_id" value="position_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="175" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.employee_id" value="employee_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="198" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.operation_id" value="operation_id   integer FK NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="221" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.changes" value="changes   jsonb" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="244" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="change_history.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="change_history">
+          <mxGeometry x="1" y="267" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="role_permissions" value="Права роли · role_permissions" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="698" width="400" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="role_permissions.role_id" value="role_id   integer PK, FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="role_permissions">
+          <mxGeometry x="1" y="37" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="role_permissions.permission_id" value="permission_id   integer PK, FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="role_permissions">
+          <mxGeometry x="1" y="60" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="role_permissions.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="role_permissions">
+          <mxGeometry x="1" y="83" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations" value="Организации · organizations" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#edf0f5;swimlaneFillColor=#ffffff;strokeColor=#a8b3c5;fontColor=#394964;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="124" width="365" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="organizations">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="audit.organizations" value="" edge="1" parent="1" source="change_history.organization_id" target="organizations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="288" />
+              <mxPoint x="1120" y="173" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="departments" value="Отделы · departments" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#edf0f5;swimlaneFillColor=#ffffff;strokeColor=#a8b3c5;fontColor=#394964;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="230" width="365" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="departments">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="audit.departments" value="" edge="1" parent="1" source="change_history.department_id" target="departments.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1107" y="311" />
+              <mxPoint x="1107" y="279" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="positions" value="Должности · positions" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#edf0f5;swimlaneFillColor=#ffffff;strokeColor=#a8b3c5;fontColor=#394964;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="336" width="365" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="positions.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="positions">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="audit.positions" value="" edge="1" parent="1" source="change_history.position_id" target="positions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1094" y="334" />
+              <mxPoint x="1094" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="employees" value="Сотрудники · employees" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#edf0f5;swimlaneFillColor=#ffffff;strokeColor=#a8b3c5;fontColor=#394964;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="442" width="365" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="employees.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="employees">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="audit.employees" value="" edge="1" parent="1" source="change_history.employee_id" target="employees.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1081" y="357" />
+              <mxPoint x="1081" y="491" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="personnel_operations" value="Кадровые операции · personnel_operations" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#edf0f5;swimlaneFillColor=#ffffff;strokeColor=#a8b3c5;fontColor=#394964;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="548" width="365" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="audit.personnel_operations" value="" edge="1" parent="1" source="change_history.operation_id" target="personnel_operations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1068" y="380" />
+              <mxPoint x="1068" y="597" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="users.role" value="" edge="1" parent="1" source="users.role_id" target="roles.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="334" />
+              <mxPoint x="420" y="594" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="audit.user" value="" edge="1" parent="1" source="change_history.actor_user_id" target="users.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="242" />
+              <mxPoint x="520" y="196" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-assignment.role" value="" edge="1" parent="1" source="role_permissions.role_id" target="roles.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="747" />
+              <mxPoint x="530" y="594" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-assignment.permission" value="" edge="1" parent="1" source="role_permissions.permission_id" target="permissions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="770" />
+              <mxPoint x="490" y="829" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="audit-rules" value="audit_action: create, update, delete.&#10;CHECK (num_nonnulls(organization_id, department_id, position_id, employee_id, operation_id) = 1). Поле changes хранит изменённые поля с предыдущими и новыми значениями." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="620" y="470" width="400" height="157" as="geometry" />
+        </mxCell>
+        <mxCell id="access-rules" value="Роли и пароли&#10;administrator: управление пользователями и кадровыми данными.&#10;hr_manager: работа с кадровыми данными.&#10;password_hash хранит хеш Argon2id. Роль получает права через role_permissions." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1136" y="696" width="401" height="190" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
