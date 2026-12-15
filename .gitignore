@@ -9,3 +9,15 @@ docs/.vitepress/cache/
 .idea/
 .vscode/
 coverage/
+
+# Local secrets
+*.env
+.envrc
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+*service-account*.json
+*service_account*.json
+secrets/
