@@ -8,7 +8,7 @@
         <mxCell id="title" value="Справочники и кадровые данные" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=28;fontColor=#14243d;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="45" y="28" width="1490" height="47" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" value="Синие таблицы входят в миграцию этапа 2. Зелёные таблицы запланированы для следующих этапов." style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#455774;fontStyle=0;" vertex="1" parent="1">
+        <mxCell id="subtitle" value="Синие таблицы входят в миграцию этапа 2. Зелёные таблицы запланированы для следующих этапов. Серый блок показывает ключ таблицы со второго листа." style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#455774;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="45" y="78" width="1490" height="28" as="geometry" />
         </mxCell>
         <mxCell id="organizations" value="Организации · organizations" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e8efff;swimlaneFillColor=#ffffff;strokeColor=#6484d1;fontColor=#173784;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
@@ -138,7 +138,7 @@
           <mxGeometry x="1" y="451" width="398" height="23" as="geometry" />
         </mxCell>
         <mxCell id="personnel_operations" value="Кадровые операции · personnel_operations" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
-          <mxGeometry x="620" y="668" width="400" height="296" as="geometry" />
+          <mxGeometry x="620" y="668" width="400" height="319" as="geometry" />
         </mxCell>
         <mxCell id="personnel_operations.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
           <mxGeometry x="1" y="37" width="398" height="23" as="geometry" />
@@ -164,14 +164,17 @@
         <mxCell id="personnel_operations.salary" value="salary   numeric(12,2) NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
           <mxGeometry x="1" y="198" width="398" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="personnel_operations.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+        <mxCell id="personnel_operations.created_by" value="created_by   integer FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
           <mxGeometry x="1" y="221" width="398" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="personnel_operations.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
+        <mxCell id="personnel_operations.created_at" value="created_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
           <mxGeometry x="1" y="244" width="398" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="personnel_operations.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
+        <mxCell id="personnel_operations.updated_at" value="updated_at   timestamptz" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="personnel_operations">
           <mxGeometry x="1" y="267" width="398" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="personnel_operations.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="personnel_operations">
+          <mxGeometry x="1" y="290" width="398" height="23" as="geometry" />
         </mxCell>
         <mxCell id="employee_passport_files" value="Сканы паспорта · employee_passport_files" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
           <mxGeometry x="1172" y="145" width="365" height="112" as="geometry" />
@@ -205,6 +208,12 @@
         </mxCell>
         <mxCell id="files.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="files">
           <mxGeometry x="1" y="152" width="363" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="Пользователи · users" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#edf0f5;swimlaneFillColor=#ffffff;strokeColor=#a8b3c5;fontColor=#394964;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="568" width="365" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="users.id" value="id   integer PK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="users">
+          <mxGeometry x="1" y="37" width="363" height="23" as="geometry" />
         </mxCell>
         <mxCell id="departments.org" value="" edge="1" parent="1" source="departments.organization_id" target="organizations.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry">
@@ -254,6 +263,14 @@
             </Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="operations.creator" value="" edge="1" parent="1" source="personnel_operations.created_by" target="users.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="901" />
+              <mxPoint x="1090" y="617" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
         <mxCell id="passport.employee" value="" edge="1" parent="1" source="employee_passport_files.employee_id" target="employees.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
@@ -268,11 +285,11 @@
         <mxCell id="department-rules" value="Иерархия отделов&lt;br&gt;UNIQUE (organization_id, id). Составной FK (organization_id, parent_id) ссылается на эту пару. Корневой отдел имеет parent_id = NULL. API проверяет отсутствие циклов и действующий статус связанных записей." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="45" y="952" width="495" height="118" as="geometry" />
         </mxCell>
-        <mxCell id="operation-rules" value="operation_kind&lt;br&gt;hire · отдел, должность и зарплата&lt;br&gt;salary_change · новая зарплата&lt;br&gt;department_change · новый отдел&lt;br&gt;dismissal · дата увольнения&lt;br&gt;&lt;br&gt;Составной FK (employee_id, hire_operation_id) ссылается на UNIQUE (employee_id, id). Действия ссылаются на приём. Для приёма hire_operation_id равно NULL. Зарплата неотрицательна." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="operation-rules" value="operation_kind&lt;br&gt;hire · отдел, должность и зарплата&lt;br&gt;salary_change · новая зарплата&lt;br&gt;department_change · новый отдел&lt;br&gt;dismissal · дата увольнения&lt;br&gt;&lt;br&gt;Составной FK (employee_id, hire_operation_id) ссылается на UNIQUE (employee_id, id). Действия ссылаются на приём. Для приёма hire_operation_id равно NULL. Зарплата неотрицательна.&lt;br&gt;&lt;br&gt;created_by хранит ID пользователя, который провёл операцию." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="1130" y="650" width="405" height="273" as="geometry" />
         </mxCell>
         <mxCell id="notation" value="PK — первичный ключ. FK — внешний ключ. NULL — необязательное поле. Со стороны FK возможно много записей. Ссылка обязательна, когда у поля отсутствует пометка NULL. deleted_at хранит дату мягкого удаления." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="610" y="974" width="925" height="96" as="geometry" />
+          <mxGeometry x="610" y="999" width="925" height="96" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
