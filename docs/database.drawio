@@ -359,18 +359,6 @@
         <mxCell id="roles.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="roles">
           <mxGeometry x="1" y="152" width="353" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="permissions" value="Права доступа · permissions" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
-          <mxGeometry x="45" y="780" width="355" height="112" as="geometry" />
-        </mxCell>
-        <mxCell id="permissions.id" value="id   integer PK · identity" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="permissions">
-          <mxGeometry x="1" y="37" width="353" height="23" as="geometry" />
-        </mxCell>
-        <mxCell id="permissions.code" value="code   varchar(80) UNIQUE" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="permissions">
-          <mxGeometry x="1" y="60" width="353" height="23" as="geometry" />
-        </mxCell>
-        <mxCell id="permissions.name" value="name   varchar(100)" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="permissions">
-          <mxGeometry x="1" y="83" width="353" height="23" as="geometry" />
-        </mxCell>
         <mxCell id="change_history" value="История изменений · change_history" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
           <mxGeometry x="620" y="147" width="400" height="296" as="geometry" />
         </mxCell>
@@ -406,18 +394,6 @@
         </mxCell>
         <mxCell id="change_history.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="change_history">
           <mxGeometry x="1" y="267" width="398" height="23" as="geometry" />
-        </mxCell>
-        <mxCell id="role_permissions" value="Права роли · role_permissions" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#e7f4f1;swimlaneFillColor=#ffffff;strokeColor=#74a59b;fontColor=#164f49;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
-          <mxGeometry x="620" y="698" width="400" height="112" as="geometry" />
-        </mxCell>
-        <mxCell id="role_permissions.role_id" value="role_id   integer PK, FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="role_permissions">
-          <mxGeometry x="1" y="37" width="398" height="23" as="geometry" />
-        </mxCell>
-        <mxCell id="role_permissions.permission_id" value="permission_id   integer PK, FK" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#ffffff;" vertex="1" parent="role_permissions">
-          <mxGeometry x="1" y="60" width="398" height="23" as="geometry" />
-        </mxCell>
-        <mxCell id="role_permissions.deleted_at" value="deleted_at   timestamptz NULL" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontFamily=Menlo;fontColor=#263852;fillColor=#f5f8fc;" vertex="1" parent="role_permissions">
-          <mxGeometry x="1" y="83" width="398" height="23" as="geometry" />
         </mxCell>
         <mxCell id="organizations" value="Организации · organizations" style="swimlane;html=0;startSize=37;horizontal=1;rounded=0;fillColor=#edf0f5;swimlaneFillColor=#ffffff;strokeColor=#a8b3c5;fontColor=#394964;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
           <mxGeometry x="1172" y="124" width="365" height="66" as="geometry" />
@@ -505,27 +481,11 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="role-assignment.role" value="" edge="1" parent="1" source="role_permissions.role_id" target="roles.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="530" y="747" />
-              <mxPoint x="530" y="594" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="role-assignment.permission" value="" edge="1" parent="1" source="role_permissions.permission_id" target="permissions.id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeColor=#677c9a;strokeWidth=1.4;startArrow=ERzeroToMany;endArrow=ERmandOne;startFill=0;endFill=0;labelBackgroundColor=#f8fafc;fontSize=11;fontColor=#455774;jumpStyle=arc;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="490" y="770" />
-              <mxPoint x="490" y="829" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
         <mxCell id="audit-rules" value="audit_action: create, update, delete.&lt;br&gt;CHECK (num_nonnulls(organization_id, department_id, position_id, employee_id, operation_id) = 1). Поле changes хранит изменённые поля с предыдущими и новыми значениями." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="620" y="470" width="400" height="157" as="geometry" />
         </mxCell>
-        <mxCell id="access-rules" value="Роли и пароли&lt;br&gt;administrator: управление пользователями и кадровыми данными.&lt;br&gt;hr_manager: работа с кадровыми данными.&lt;br&gt;password_hash хранит хеш Argon2id. Роль получает права через role_permissions." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1136" y="696" width="401" height="190" as="geometry" />
+        <mxCell id="access-rules" value="Роли и пароли&lt;br&gt;administrator: управление пользователями и кадровыми данными.&lt;br&gt;hr_manager: работа с кадровыми данными.&lt;br&gt;password_hash хранит хеш Argon2id. Доступ пользователя определяется его ролью." style="rounded=1;arcSize=5;fillColor=#edf2f8;strokeColor=#cfd9e7;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=14;fontColor=#334965;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="45" y="738" width="355" height="148" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
